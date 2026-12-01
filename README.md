@@ -1,26 +1,20 @@
-# Âncora instalável — protótipo PWA
+# Âncora — site instalável (PWA)
 
-Este é um site estático que pode ser adicionado à tela inicial como atalho. O site não tem backend, não cria contas e não envia dados de uso a um servidor Âncora.
+**Site:** https://contatojoaorocha27-rgb.github.io/ancora-protecao-navegacao/  
+**Código e arquivos:** https://github.com/contatojoaorocha27-rgb/ancora-protecao-navegacao
 
-## O que a versão faz
+No celular, abra o site no navegador e use **Adicionar à Tela de Início** (iPhone/iPad: Safari → Compartilhar; Android: Chrome → menu ⋮ → Instalar app/Adicionar à tela inicial).
 
-- Mostra uma tela responsiva de status, ativação e desativação.
-- No Android, explica e tenta abrir a configuração **DNS Privado** do sistema; a pessoa informa `family-filter-dns.cleanbrowsing.org`.
-- No iPhone/iPad, oferece um perfil `.mobileconfig` com DNS-over-HTTPS do CleanBrowsing Family.
-- No Windows, oferece o pacote Windows existente.
-- Pode ser instalada como atalho (PWA) e mantém a interface disponível offline.
+## Ativação do filtro
 
-## O que a versão não faz
+- **Android:** o site encaminha para DNS Privado. Informe `family-filter-dns.cleanbrowsing.org` nas configurações de rede e volte para confirmar.
+- **iPhone/iPad:** baixe `ancora-family.mobileconfig`, abra-o e conclua a instalação em Ajustes → Perfil baixado. O perfil usa DNS-over-HTTPS do CleanBrowsing Family.
+- **Windows:** use o pacote `ancora-windows-mvp.zip`.
 
-- O atalho web, sozinho, não filtra tráfego nem fica trabalhando em background. O filtro real é a configuração DNS nativa do Android/iOS.
-- O estado “confirmado” é marcado pela própria pessoa: o site não pode ler as Configurações do sistema e verificar o filtro.
-- A senha do responsável protege somente o botão dentro deste site. Quem controla o aparelho pode remover o perfil DNS ou trocar o DNS pelas Configurações.
-- DNS filtra domínios conhecidos, não cada imagem/postagem dentro de redes sociais. O resolver CleanBrowsing recebe as consultas DNS encaminhadas.
-- Não há uma senha central ou recuperação remota, pois não há backend.
+## Limites importantes
 
-O payload tradicional `com.apple.dnsSettings.managed` é aceito para instalação manual, mas a Apple o marca como deprecated a partir do iOS/iPadOS 27. Em versões futuras, o perfil deve ser atualizado para o formato de declaração mais recente da Apple. A Apple informa que perfil DNS instalado manualmente aplica-se a redes Wi-Fi e celular, e pode ser removido em Ajustes. [Referência Apple DNSSettings](https://developer.apple.com/documentation/devicemanagement/dnssettings) · [CleanBrowsing Apple DNS](https://cleanbrowsing.org/apple-dns).
+Este PWA é uma tela de orientação e controle local; ele não filtra a rede sozinho. O filtro depende da configuração DNS instalada no sistema. A senha configurada no site protege somente o botão **Desativar** dentro da página e não impede que alguém remova o perfil ou troque o DNS nas configurações do aparelho. O estado ativado é confirmado manualmente pelo usuário, pois o site não consegue verificar as configurações do sistema.
 
-## Publicar sem custo
+DNS bloqueia domínios adultos conhecidos e pode ativar filtros de busca compatíveis, mas não analisa cada imagem ou publicação dentro de redes sociais. As consultas DNS configuradas são encaminhadas ao serviço CleanBrowsing. Não existe conta Âncora, backend, sincronização, senha central ou recuperação remota.
 
-Use GitHub Pages com este diretório como raiz do site (plano gratuito para repositórios públicos). Um usuário GitHub precisa conectar/autorizar a conta e selecionar o repositório; não há credencial GitHub disponível neste ambiente neste momento.
-
+O perfil iOS usa o payload tradicional `com.apple.dnsSettings.managed`; consulte a [documentação da Apple](https://developer.apple.com/documentation/devicemanagement/dnssettings) e o [guia do CleanBrowsing](https://cleanbrowsing.org/apple-dns).
