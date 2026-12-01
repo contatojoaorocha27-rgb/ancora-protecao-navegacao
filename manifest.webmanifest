@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Âncora — Proteção de navegação",
+  "short_name": "Âncora",
+  "description": "Atalho para configurar o filtro familiar no seu aparelho.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071310",
+  "theme_color": "#071310",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
